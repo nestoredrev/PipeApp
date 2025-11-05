@@ -1,0 +1,80 @@
+<section class="mx-5 mb-5">
+    <h1 class="text-2xl font-bold">Uncommon Pipes</h1>
+    <h3 class="text-xl font-thin">Pipes included in Angular</h3>
+</section>
+
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+
+    <app-card title="i18nSelectPipe">
+        <p>Saludos {{ client().name }}, es un placer {{ client().gender | i18nSelect: invitationMap }} a nuestro evento!</p>
+        <div class="card-actions justify-end">
+            <button (click)="changeClient()" class="btn btn-primary">Change client</button>
+        </div>
+    </app-card>
+
+    <app-card title="i18nPluralPipe">
+        <p>Actualmente {{ clients().length | i18nPlural: clientsMap }}</p>
+        <div class="card-actions justify-end">
+            <button (click)="deleteClient()" class="btn btn-primary" [disabled]="clients().length === 0">
+                Delete client
+            </button>
+        </div>
+    </app-card>
+
+    <app-card title="SlicePipe">
+        <p class="text-primary">
+            {{clients().join(', ') }}
+        </p>
+        <b class="mt-2">Slice:0:2</b>
+        <p class="text-secondary"> {{clients() | slice:0:2 }}</p>
+       
+        <b class="mt-2">Slice:1:2</b>
+        <p class="text-secondary"> {{clients() | slice:1:2 }}</p>
+        
+        <b class="mt-2">Slice:1:3</b>
+        <p class="text-secondary"> {{clients() | slice:1:3 }}</p>
+        
+        <b class="mt-2">Slice:3:4</b>
+        <p class="text-secondary"> {{clients() | slice:3:4 }}</p>
+        
+        <b class="mt-2">Slice:0:-3</b>
+        <p class="text-secondary"> {{clients() | slice:0:-3 }}</p>
+    </app-card>
+
+    <app-card title="JsonPipe">
+        <pre class="text-primary">{{ clients() | json }}</pre>
+        <pre class="text-primary">{{ client() | json }}</pre>
+        <p class="text-primary">{{clients().join(', ') | json}}</p>
+    </app-card>
+
+    <!-- util para sets mapas y objeto -->
+    <app-card title="KeyValuePipe">
+        <ul>
+            @for (item of profile | keyvalue; track $index) {
+                <li>
+                    <strong class="text-primary">{{ item.key | titlecase}}</strong>
+                    <span>
+                        {{ item.value }}
+                    </span>
+                </li>
+            }
+        </ul>
+        <pre>{{ profile | keyvalue | json }}</pre>
+    </app-card>
+
+    <app-card title="AsyncPipe">
+        <pre class="text-primary">{{ promiseValue | async }}</pre>
+        @if ( promiseValue | async; as data ) {
+            <p class="text-primary">Data received: {{ data }}</p> 
+        }@else {
+            <p>Loading...</p>
+        }
+
+        <!-- async se dedica de subscribierse al observable y desuscribrse al salir del componente de manera automatica -->
+        @if ( myObservableTimmer | async; as value ) {
+            <p class="text-secondary">Timmer value: {{ value }}</p>
+        }@else {
+            <p>Loading...</p>
+        }
+    </app-card>
+</div>
